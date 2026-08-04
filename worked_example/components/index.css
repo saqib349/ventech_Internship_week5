@@ -1,0 +1,23 @@
+.user-card{
+    transition: all .3s ease;
+}
+
+.user-card:hover{
+    transform: translateY(-6px);
+    box-shadow: 0 1rem 2rem rgba(0,0,0,.15)!important;
+}
+
+.avatar{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    background:#0d6efd;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    font-weight:700;
+    letter-spacing:1px;
+    flex-shrink:0;
+}
