@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>account</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+</head>
+
+<body>
+     <div class="container py-5">
+
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+
+                <!-- Balance Card -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body text-center">
+                        <h5 class="text-muted">Current Balance</h5>
+                        <h2 id="showBalance" class="text-success fw-bold">
+                            Rs. 0
+                        </h2>
+                    </div>
+                </div>
+
+                <!-- Deposit Card -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-success text-white">
+                        <h4 class="mb-0">Deposit Money</h4>
+                    </div>
+
+                    <div class="card-body">
+
+                        <label class="form-label" for="deposit">
+                            Enter Amount
+                        </label>
+
+                        <input
+                            id="deposit"
+                            class="form-control"
+                            type="number"
+                            placeholder="Enter amount">
+
+                        <div class="invalid-feedback">
+                            Please enter a valid amount.
+                        </div>
+
+                        <button
+                            id="depositButton"
+                            class="btn btn-success w-100 mt-3">
+                            Deposit
+                        </button>
+
+                    </div>
+                </div>
+
+                <!-- Withdraw Card -->
+                <div class="card shadow-sm">
+
+                    <div class="card-header bg-danger text-white">
+                        <h4 class="mb-0">Withdraw Money</h4>
+                    </div>
+
+                    <div class="card-body">
+
+                        <label class="form-label" for="withdraw">
+                            Enter Amount
+                        </label>
+
+                        <input
+                            id="withdraw"
+                            class="form-control"
+                            type="number"
+                            placeholder="Enter amount">
+
+                        <div class="invalid-feedback">
+                            Please enter a valid amount.
+                        </div>
+
+                        <button
+                            id="withdrawButton"
+                            class="btn btn-danger w-100 mt-3">
+                            Withdraw
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+ 
+
+    <script>
+        function createAccount() {
+            let balance = 0
+            return {
+                deposit(amount) {
+                    return balance += amount
+                },
+                getBalance() {
+                    console.log("balance:", balance)
+                    return balance;
+                },
+                withdraw(amount) {
+                    return balance = balance - amount
+                }
+            }
+        }
+
+        function handleAccount() {
+            const account = createAccount();
+            const showBalance = document.getElementById("showBalance")
+            const depositButton = document.getElementById("depositButton")
+            const withdrawButton = document.getElementById("withdrawButton")
+            const depositInput = document.getElementById("deposit")
+            const withdrawInput = document.getElementById("withdraw")
+            showBalance.innerText = `Rs. 0`
+
+            depositButton.addEventListener("click", (e) => {
+                const amount = Number(depositInput.value)
+                if (!validateAmount(amount,depositInput)) {
+                    return
+                }
+                console.log(amount)
+                account.deposit(amount);
+                depositInput.value = ""
+                const currentBalance = account.getBalance();
+                showBalance.innerText = `Rs. ${currentBalance}`
+
+            })
+            withdrawButton.addEventListener("click", () => {
+                const amount = Number(withdrawInput.value)
+                const currentBalance = account.getBalance();
+                if (amount>currentBalance){
+                    withdrawInput.classList.add("is-invalid")
+                    withdrawInput.closest(".card-body").querySelector(".invalid-feedback").innerHTML="your balance is insufficient!"
+                    return 
+                }
+                else {
+                     withdrawInput.closest(".card-body").querySelector(".invalid-feedback").innerHTML="please enter the right amount"
+                     withdrawInput.classList.remove("is-invalid")
+                }
+                 if (!validateAmount(amount,withdrawInput)) {
+                    return
+                }
+                console.log(amount)
+                account.withdraw(amount)
+                withdrawInput.value = ""
+                const updatedBalance = account.getBalance();
+                console.log(updatedBalance)
+                showBalance.innerText = `Rs. ${updatedBalance}`
+
+            })
+        }
+        function validateAmount(value,input) {
+
+            if (isNaN(value) || value <= 0) {
+                input.classList.add("is-invalid")
+                return false;
+            }
+            input.classList.remove("is-invalid")
+           
+            return true;
+        }
+        handleAccount();
+    </script>
+</body>
+
+</html>
