@@ -1,4 +1,8 @@
-body {
+/* ===========================
+   Responsive Design
+=========================== */
+
+ body {
             background: #eef4f9;
             min-height: 100vh;
         }
@@ -65,3 +69,170 @@ body {
         .error {
             min-height: 40px;
         }
+
+@media (max-width: 992px) {
+
+    .card {
+        max-width: 650px;
+        height: 520px;
+    }
+
+    .headings h1 {
+        font-size: 4rem;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    header {
+        padding: 45px 0;
+        border-radius: 0 0 25px 25px;
+    }
+
+    .search-wrapper {
+        margin: -25px auto 20px;
+        padding: 15px;
+        width: 95%;
+    }
+
+    .hstack {
+        flex-direction: column;
+        align-items: stretch !important;
+    }
+
+    #cityNameInput {
+        width: 100%;
+    }
+
+    #searchButton {
+        width: 100%;
+    }
+
+    .card {
+        max-width: 100%;
+        height: 500px;
+    }
+
+    .headings {
+        margin-top: 10px !important;
+    }
+
+    .headings h3 {
+        font-size: 1.4rem;
+    }
+
+    .headings h1 {
+        font-size: 3.5rem;
+    }
+
+    .headings h4 {
+        font-size: 1.2rem;
+    }
+
+    .row.text-center .col-6 {
+        padding-top: 18px !important;
+        padding-bottom: 18px !important;
+    }
+
+}
+
+@media (max-width: 576px) {
+
+    body {
+        padding-bottom: 20px;
+    }
+
+    header {
+        padding: 35px 0;
+    }
+
+    header h1 {
+        font-size: 2rem !important;
+    }
+
+    header p {
+        font-size: .95rem;
+        padding: 0 12px;
+    }
+
+    .search-wrapper {
+        margin-top: -20px;
+        padding: 12px;
+        border-radius: 15px;
+    }
+
+    #cityNameInput {
+        height: 48px;
+        font-size: .95rem;
+    }
+
+    #searchButton {
+        height: 48px;
+        font-size: .95rem;
+    }
+
+    .card {
+        height: 460px;
+        border-radius: 18px;
+    }
+
+    .card-img,
+    .card-img-overlay {
+        border-radius: 18px;
+    }
+
+    .headings h3 {
+        font-size: 1.2rem;
+    }
+
+    .headings h1 {
+        font-size: 2.8rem;
+    }
+
+    .headings h4 {
+        font-size: 1rem;
+    }
+
+    .row.text-center h5 {
+        font-size: 1.1rem;
+    }
+
+    .row.text-center p {
+        font-size: .85rem;
+    }
+
+    .row.text-center strong {
+        font-size: .95rem;
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .card {
+        height: 430px;
+    }
+
+    .headings h1 {
+        font-size: 2.4rem;
+    }
+
+    .headings h3 {
+        font-size: 1.05rem;
+    }
+
+    .headings h4 {
+        font-size: .9rem;
+    }
+
+    .row.text-center h5 {
+        font-size: 1rem;
+    }
+
+    .row.text-center p,
+    .row.text-center strong {
+        font-size: .8rem;
+    }
+
+}
