@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecast</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+        crossorigin="anonymous">
+    <link rel="stylesheet" href="index.css">
+
+    <script type="module" src="../main.js"></script>
+
+
+</head>
+
+<body>
+
+    <header>
+        <div class="container text-center">
+
+            <h1 class="display-3 fw-bold">
+                🌤 Weather Forecast
+            </h1>
+
+            <p class="lead mt-3 mb-0">
+                Get real-time weather updates for any city around the world.
+            </p>
+
+        </div>
+    </header>
+
+    <main>
+
+        <div class="container">
+
+            <div class="search-wrapper">
+
+                <div class="hstack gap-3">
+
+                    <input
+                        id="cityNameInput"
+                        class="form-control me-auto"
+                        type="text"
+                        placeholder="Enter your city (e.g. Lahore)"
+                        aria-label="Enter your City Name">
+
+                    <button
+                        id="searchButton"
+                        type="button"
+                        class="btn btn-primary">
+                        Search
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="row">
+
+                <div class="error col-12 text-center fw-semibold text-danger mb-3">
+
+                </div>
+
+                <div class="col-12 text-center loading d-none">
+
+                    <div class="spinner-border text-primary m-5"
+                        style="width:4rem;height:4rem;"
+                        role="status">
+
+                        <span class="visually-hidden">
+                            Loading...
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="weather-card-wrapper">
+
+                    <div class="card text-white shadow-lg border-0 overflow-hidden col-lg-8 col-md-10 col-12 mt-4 d-none">
+
+                        <img
+                            src="../images/sunny.jpg"
+                            class="card-img h-100 object-fit-cover"
+                            alt="Sunny Weather">
+
+                        <div
+                            class="card-img-overlay d-flex flex-column justify-content-between"
+                            style="background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,.18));">
+
+                            <div class="text-center mt-4 headings">
+
+                                <h3 class="fw-bold">
+                                    📍 Lahore
+                                </h3>
+
+                                <h1 class="display-1 fw-bold">
+                                    30°C
+                                </h1>
+
+                                <h4>
+                                    Mostly Sunny ☀️
+                                </h4>
+
+                            </div>
+
+                            <div class="row text-center">
+
+                                <div class="col-6 border-top py-3 temperature">
+
+                                    <h5>🌡</h5>
+
+                                    <p class="mb-0">
+                                        Feels Like
+                                    </p>
+
+                                    <strong>32°C</strong>
+
+                                </div>
+
+                                <div class="col-6 border-top py-3 wind">
+
+                                    <h5>🌬</h5>
+
+                                    <p class="mb-0">
+                                        Wind
+                                    </p>
+
+                                    <strong>18 km/h</strong>
+
+                                </div>
+
+                                <div class="col-6 border-top py-3 time">
+
+                                    <h5>🕒</h5>
+
+                                    <p class="mb-0">
+                                        Time
+                                    </p>
+
+                                    <strong>10:45 AM</strong>
+
+                                </div>
+
+                                <div class="col-6 border-top py-3 clouds">
+
+                                    <h5>☁</h5>
+
+                                    <p class="mb-0">
+                                        Clouds
+                                    </p>
+
+                                    <strong>20%</strong>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+</body>
+
+</html> 
