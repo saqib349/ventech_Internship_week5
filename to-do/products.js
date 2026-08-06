@@ -1,5 +1,6 @@
 import { fetchProducts, addProduct, deleteProduct, updateProduct } from "./api.js"
-
+import { itemValidation } from "./validation.js"
+import { searchItem, deleteItems, updateItems, addItem } from "./productsRepo.js"
 
 let products = []
 const error_message = document.querySelector(".error_message")
@@ -8,7 +9,7 @@ function showItems(items) {
     console.log("show items run")
     let ul = document.getElementById("items")
     ul.innerHTML = "";
-    if (items.length) {
+    if (items.length>0) {
         ul.innerHTML = items.map(product => `
                        <li data-id=${product.id} class="item col-md-6 col-lg-4 list-unstyled">
                         <div class="card h-100 shadow border-0">
@@ -68,95 +69,12 @@ async function getProducts() {
 
 document.addEventListener("DOMContentLoaded", getProducts)
 
-function itemValidation(name, description, price) {
-    let isValid = true;
-
-    if (!name.value.trim()) {
-        name.classList.add("is-invalid");
-        isValid = false;
-    }
-    else {
-        name.classList.remove("is-invalid");
-    }
-
-    if (!description.value.trim()) {
-        description.classList.add("is-invalid");
-        isValid = false;
-    }
-    else {
-        description.classList.remove("is-invalid");
-    }
-
-    if (!price.value.trim() || Number(price.value) <= 0) {
-        price.classList.add("is-invalid");
-        isValid = false;
-    }
-    else {
-        price.classList.remove("is-invalid");
-    }
-
-    return isValid;
-}
 
 
-function searchItem(item) {
-    return products.filter(x => x.name.toLowerCase().includes(item.toLowerCase()))
-}
 
 
-async function addItem(item) {
-    try {
-        error_message.classList.add("d-none")
-        const response = await addProduct(item)
-        return [...products, response]
-    }
-    catch (e) {
 
-        error_message.classList.remove("d-none")
-        error_message.innerHTML = `Error ${e.message}`
-    }
-
-
-}
-async function deleteItems(id) {
-    try {
-        error_message.classList.add("d-none")
-        const response = await deleteProduct(id)
-        return products.filter(x => x.id !== id)
-    }
-    catch (e) {
-        error_message.classList.remove("d-none")
-        error_message.innerHTML = `Error ${e.message}`
-    }
-
-}
-async function updateItems(item) {
-
-    try {
-        error_message.classList.add("d-none")
-        const response = await updateProduct(item)
-        if (response) {
-            let newArry = products.map(p => {
-                if (p.id === item.id) {
-                    return { ...p, ...item }
-                }
-                return p;
-            })
-
-            return newArry;
-        }
-        else {
-            return []
-        }
-    }
-    catch (e) {
-        error_message.classList.remove("d-none")
-        error_message.innerHTML = `Error ${e.message}`
-    }
-}
-
-
-let searchInput = document.getElementById("search")
+const searchInput = document.getElementById("search")
 searchInput.addEventListener("input", () => {
     let item = searchInput.value;
     console.log(item)
@@ -170,6 +88,8 @@ searchInput.addEventListener("input", () => {
     }
 
 })
+
+
 
 const addP = document.getElementById("productForm")
 addP.addEventListener("click", async (e) => {

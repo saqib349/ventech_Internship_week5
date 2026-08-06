@@ -3,7 +3,7 @@
     {
       "id": "FtedCeYrr0E",
       "name": "Mobile",
-      "description": "slim with intel 00000",
+      "description": "slim with intel core i 5",
       "price": "30$"
     },
     {
@@ -41,6 +41,18 @@
       "description": "with chargin ",
       "price": "100$",
       "id": "B53hTQJNlpY"
+    },
+    {
+      "id": "e_TuIwOcUhw",
+      "name": "google pixel",
+      "description": "4D resolution",
+      "price": "100$"
+    },
+    {
+      "name": "monitor",
+      "description": "power house",
+      "price": "1000$",
+      "id": "71kJtrreMCE"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
