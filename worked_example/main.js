@@ -1,4 +1,5 @@
 import { getAllUsers } from "./services/user.js";
+import { getInitials } from "./utils.js";
 
 async function showAllUsers() {
     let isloading= document.getElementById("isloading")
@@ -9,7 +10,7 @@ async function showAllUsers() {
         let users = await getAllUsers()
 
         if (users.length === 0) {
-            ul.innerHTML = `<p>no any items right now</p>`
+            ul.innerHTML = `<p>no any user right now</p>`
         }
         else {
             ul.innerHTML = createCards(users)
@@ -44,7 +45,7 @@ function createCards(users) {
 
         const { street, city, zipcode } = address;
 
-        const initials = createInitials(name);
+        const initials = getInitials(name);
 
         return `
         <div class="col-12 col-md-6 col-lg-4 ">
@@ -140,10 +141,7 @@ function createCards(users) {
         `;
     }).join("");
 }
-function createInitials(fullName){
-    const initials= fullName.split(" ").map(n=>n[0]).join("").toUpperCase()
-    return initials;
-}
+
 
 
 
