@@ -1,0 +1,59 @@
+{
+  "products": [
+    {
+      "id": "FtedCeYrr0E",
+      "name": "Mobile",
+      "description": "slim with intel core i 5",
+      "price": "30$"
+    },
+    {
+      "id": "t0oS6Ck2pbE",
+      "name": "Keyboard",
+      "description": "colorful lightning with intel core i5",
+      "price": "500$"
+    },
+    {
+      "name": "laptop",
+      "description": "slim with extra resolution",
+      "price": "500$",
+      "id": "NfdihZnIMYE"
+    },
+    {
+      "name": "mouse",
+      "description": "wireless",
+      "price": "200$",
+      "id": "dK3ELq0_0LI"
+    },
+    {
+      "id": "tUszxJ-1CpM",
+      "name": "samsung",
+      "description": "with wireless charge & 8 inch display",
+      "price": "100$"
+    },
+    {
+      "name": "samsung",
+      "description": "mobile phone",
+      "price": "200$",
+      "id": "DY-mjGQ1qEU"
+    },
+    {
+      "name": "tablet",
+      "description": "with chargin ",
+      "price": "100$",
+      "id": "B53hTQJNlpY"
+    },
+    {
+      "id": "e_TuIwOcUhw",
+      "name": "google pixel",
+      "description": "4D resolution",
+      "price": "100$"
+    },
+    {
+      "name": "monitor",
+      "description": "power house",
+      "price": "1000$",
+      "id": "71kJtrreMCE"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
